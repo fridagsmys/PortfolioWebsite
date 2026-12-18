@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A portfolio website that showcases a person’s work, skills, and experience to help creative professionals present their talents and connect with potential clients or employers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
