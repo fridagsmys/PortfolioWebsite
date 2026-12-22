@@ -115,6 +115,82 @@ function SectionLabel({ children }: { children: string }) {
 const sectionClass =
   "mx-auto w-[89%] max-w-[1440px] scroll-mt-8 py-18 sm:py-25";
 
+function ProjectCard({
+  project,
+  number,
+}: {
+  project: (typeof projects)[number];
+  number: number;
+}) {
+  const [open, setOpen] = useState(false);
+  const panelId = `project-${number}`;
+
+  return (
+    <div className="overflow-hidden rounded-[26px] border border-line bg-[#fffcf7]">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-controls={panelId}
+        className="block w-full cursor-pointer text-left focus-visible:-outline-offset-4"
+      >
+        <span
+          aria-hidden="true"
+          className={`relative isolate grid aspect-[1.85] place-items-center overflow-hidden ${project.palette}`}
+        >
+          <span
+            className={`absolute -z-10 h-[92%] w-[47%] ${project.artwork}`}
+          />
+          <span className="font-display text-[clamp(35px,5vw,76px)] italic tracking-[-.07em]">
+            {project.mark}
+          </span>
+          <span className="absolute right-4 bottom-4 font-mono text-xs">
+            0{number}
+          </span>
+        </span>
+        <span className="flex min-h-20 items-center justify-between gap-3 px-5 py-4">
+          <span>
+            <span className="block font-display text-3xl tracking-tight">
+              {project.name}
+            </span>
+            <span className="block text-sm text-quiet">{project.type}</span>
+          </span>
+          <span
+            aria-hidden="true"
+            className={`grid size-11 shrink-0 place-items-center rounded-full border border-line text-quiet transition-transform duration-300 ${open ? "rotate-90" : ""}`}
+          >
+            <Arrow />
+          </span>
+        </span>
+      </button>
+
+      <div
+        id={panelId}
+        className={`grid transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none ${
+          open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+        }`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="max-w-[55ch] px-5 pb-6 text-base leading-relaxed text-quiet">
+            <p>{project.note}</p>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/link inline-flex items-center gap-2 py-2 text-sm hover:underline hover:underline-offset-4"
+            >
+              Visit website
+              <span className="transition-transform group-hover/link:translate-x-0.5">
+                <Arrow />
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <>
@@ -173,23 +249,6 @@ export default function App() {
             className="relative mx-auto grid w-[89%] max-w-[1800px] items-center gap-15 pt-9 pb-24 sm:pt-12 lg:min-h-[calc(100svh-clamp(60px,4.75vw,92px))] lg:grid-cols-[1fr_auto] lg:gap-8 lg:pt-[clamp(30px,3vw,64px)] lg:pr-[2.15vw] lg:pb-[clamp(78px,6.35vw,127px)]"
           >
             <div>
-              {/* <div className="mb-[clamp(22px,2.1vw,42px)] inline-flex w-fit max-w-full items-center gap-2 rounded-full bg-[#fffaf4]/70 px-3.5 py-2 font-mono text-xs leading-tight tracking-[.08em] text-quiet 2xl:text-sm">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className="size-4 shrink-0 text-[#a85132]"
-                >
-                  <path
-                    d="M10 3.5 11.8 9l5.6 1.8-5.6 1.9-1.8 5.6-1.9-5.6-5.6-1.9L8.1 9 10 3.5Zm8 10 .9 2.6 2.6.9-2.6.9L18 20.5l-.9-2.6-2.6-.9 2.6-.9.9-2.6ZM19 3v5m-2.5-2.5h5"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                AVAILABLE FOR NEW PROJECTS
-              </div> */}
               <h1
                 id="hero-heading"
                 className="font-display text-[clamp(40px,9.4vw,76px)] leading-[1.04] font-medium tracking-[-.071em] lg:text-[clamp(68px,6.35vw,126px)]"
@@ -251,58 +310,11 @@ export default function App() {
               </h2>
               <div className="grid items-start gap-6 md:grid-cols-2">
                 {projects.map((project, i) => (
-                  <details
+                  <ProjectCard
                     key={project.name}
-                    className="group overflow-hidden rounded-[26px] border border-line bg-[#fffcf7]"
-                  >
-                    <summary className="cursor-pointer list-none focus-visible:-outline-offset-4 [&::-webkit-details-marker]:hidden">
-                      <div
-                        aria-hidden="true"
-                        className={`relative isolate grid aspect-[1.85] place-items-center overflow-hidden ${project.palette}`}
-                      >
-                        <span
-                          className={`absolute -z-10 h-[92%] w-[47%] ${project.artwork}`}
-                        />
-                        <span className="font-display text-[clamp(35px,5vw,76px)] italic tracking-[-.07em]">
-                          {project.mark}
-                        </span>
-                        <span className="absolute right-4 bottom-4 font-mono text-xs">
-                          0{i + 1}
-                        </span>
-                      </div>
-                      <div className="flex min-h-20 items-center justify-between gap-3 px-5 py-4">
-                        <div>
-                          <span className="block font-display text-3xl tracking-tight">
-                            {project.name}
-                          </span>
-                          <span className="block text-sm text-quiet">
-                            {project.type}
-                          </span>
-                        </div>
-                        <span
-                          aria-hidden="true"
-                          className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-quiet transition-transform group-open:rotate-90"
-                        >
-                          <Arrow />
-                        </span>
-                      </div>
-                    </summary>
-                    <div className="max-w-[55ch] px-5 pb-6 text-base leading-relaxed text-quiet">
-                      <p>{project.note}</p>
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="group/link inline-flex items-center gap-2 py-2 text-sm transition-all duration-300 hover:underline hover:underline-offset-4"
-                      >
-                        Visit website
-                        <span className="transition-transform group-hover/link:translate-x-0.5">
-                          <Arrow />
-                        </span>
-                      </a>
-                    </div>
-                  </details>
+                    project={project}
+                    number={i + 1}
+                  />
                 ))}
               </div>
             </section>
@@ -386,7 +398,7 @@ export default function App() {
                 </span>
               </a>
               <p className="mt-3 text-sm text-quiet">
-                {/* Demo email: frida@alstergren.com */}
+                Email: frida@alstergren.com
               </p>
             </section>
           </div>
