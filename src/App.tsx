@@ -356,7 +356,7 @@ export default function App() {
                 {skillGroups.map((group) => (
                   <div
                     key={group.title}
-                    className="rounded-3xl border border-line bg-paper p-5 sm:p-7"
+                    className="rounded-3xl border border-line bg-paper p-5 sm:p-7 hover:-translate-y-1 duration-300 motion-reduce:transition-none"
                   >
                     <h3 className="mb-4 font-display text-[clamp(24px,2.7vw,34px)] tracking-tight">
                       {group.title}
